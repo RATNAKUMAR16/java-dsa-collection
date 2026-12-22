@@ -1,21 +1,22 @@
 import java.util.Arrays;
 
-final class BoundedStack<T> {
-    private final Object[] values; private int size;
-    BoundedStack(int capacity) { if (capacity < 1) throw new IllegalArgumentException("capacity must be positive"); values = new Object[capacity]; }
-    void push(T value) { if (size == values.length) throw new IllegalStateException("stack full"); values[size++] = value; }
-    @SuppressWarnings("unchecked") T pop() { if (size == 0) throw new IllegalStateException("stack empty"); T value=(T)values[--size]; values[size]=null; return value; }
-}
-
-final class IntQueue {
-    private final int[] values; private int head, size;
-    IntQueue(int capacity) { if (capacity < 1) throw new IllegalArgumentException("capacity must be positive"); values=new int[capacity]; }
-    void enqueue(int value) { if (size == values.length) throw new IllegalStateException("queue full"); values[(head+size)%values.length]=value; size++; }
-    int dequeue() { if (size == 0) throw new IllegalStateException("queue empty"); int value=values[head]; head=(head+1)%values.length; size--; return value; }
-}
-
 public final class Algorithms {
     private Algorithms() { }
+
+    public static final class BoundedStack<T> {
+        private final Object[] values; private int size;
+        public BoundedStack(int capacity) { if (capacity < 1) throw new IllegalArgumentException("capacity must be positive"); values = new Object[capacity]; }
+        public void push(T value) { if (size == values.length) throw new IllegalStateException("stack full"); values[size++] = value; }
+        @SuppressWarnings("unchecked") public T pop() { if (size == 0) throw new IllegalStateException("stack empty"); T value=(T)values[--size]; values[size]=null; return value; }
+    }
+
+    public static final class IntQueue {
+        private final int[] values; private int head, size;
+        public IntQueue(int capacity) { if (capacity < 1) throw new IllegalArgumentException("capacity must be positive"); values=new int[capacity]; }
+        public void enqueue(int value) { if (size == values.length) throw new IllegalStateException("queue full"); values[(head+size)%values.length]=value; size++; }
+        public int dequeue() { if (size == 0) throw new IllegalStateException("queue empty"); int value=values[head]; head=(head+1)%values.length; size--; return value; }
+    }
+
     public static void insertionSort(int[] values) {
         for(int i=1;i<values.length;i++){int value=values[i],j=i-1;while(j>=0&&values[j]>value){values[j+1]=values[j];j--;}values[j+1]=value;}
     }
